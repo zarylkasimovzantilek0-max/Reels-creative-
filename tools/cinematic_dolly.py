@@ -372,9 +372,11 @@ def main():
     nf = len(nears)
     stack = np.stack(nears)
     smooth = np.empty_like(stack)
-    for i in range(nf):  # centred temporal median of 3 removes single-frame depth flicker
+    for i in range(nf):
+        # centred temporal median of 3 steadies the background; max() with the current
+        # frame keeps fast-moving foreground (a swinging hand) that the median would drop
         lo, hi = max(0, i - 1), min(nf, i + 2)
-        smooth[i] = np.median(stack[lo:hi], axis=0) if hi - lo == 3 else stack[i]
+        smooth[i] = np.maximum(np.median(stack[lo:hi], axis=0), stack[i]) if hi - lo == 3 else stack[i]
     del stack, nears
     print(f"[depth] {nf} frames done in {time.time() - t0:.0f}s", flush=True)
 
