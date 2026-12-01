@@ -1,0 +1,61 @@
+{
+  "prompt": "Cinematic slow dolly shot through a modern bright dental clinic, white and soft blue interior, natural daylight, shallow depth of field, premium commercial style, 4K, vertical 9:16",
+  "source_note": "IMG_2606.MOV - iPhone 15 Pro, 1080x1920 portrait, 59.94 fps, 10.2 s, locked-off tripod shot",
+
+  "output": {
+    "width": 2160,
+    "height": 3840,
+    "fps": 24,
+    "motion_blur_frames": 2,
+    "crf": 18,
+    "maxrate": "45M",
+    "preset": "slow"
+  },
+
+  "dolly": {
+    "anchor": [0.95, 0.40],
+    "scale_background_end": 1.11,
+    "scale_foreground_end": 1.18,
+    "parallax_near_lo": 0.25,
+    "parallax_near_hi": 0.60,
+    "parallax_dilate_px": 16,
+    "parallax_smooth_px": 28
+  },
+
+  "depth_of_field": {
+    "model_input": [420, 756],
+    "far_ref_box": [0.08, 0.03, 0.40, 0.20],
+    "near_ref_box": [0.05, 0.66, 0.45, 0.72],
+    "sharp_from": 0.55,
+    "blur_full_at": 0.15,
+    "max_blur_px": 18,
+    "guided_radius": 6,
+    "guided_eps": 0.001
+  },
+
+  "grade": {
+    "wb_gains": [1.034, 0.991, 1.0],
+    "exposure_stops": 0.72,
+    "shoulder_knee": 0.6,
+    "black_lift": 0.03,
+    "white_point": 0.985,
+    "contrast": 0.15,
+    "saturation": 0.92,
+    "background_warm_desat": 0.40,
+    "shadow_tint": [-0.012, 0.0, 0.026],
+    "highlight_tint": [-0.006, 0.0, 0.010],
+    "background_haze": 0.08,
+    "background_cool": [-0.010, 0.0, 0.016],
+    "skin_protect": 0.75,
+    "denoise": 0.35,
+    "denoise_sigma_color": 0.04,
+    "skin_smooth": 0.45,
+    "bloom_threshold": 0.78,
+    "bloom_strength": 0.16,
+    "bloom_sigma_px": 28,
+    "sharpen_amount": 0.7,
+    "sharpen_sigma_px": 1.6,
+    "vignette": 0.08,
+    "grain": 0.011
+  }
+}
